@@ -81,6 +81,19 @@ terms along.
   PDF anyway. Inverting them was rejected: it would wreck the colour-coded cells and highlight
   swatches that carry meaning.
 
+## Spotlight mode
+
+- **`spotlight.js`.** The flashlight in the footer colophon (or the <kbd>F</kbd> key) turns the
+  page into a slideshow for presenting: everything dims except the section under the pointer.
+  Each `<section>` is one slide, and a section with several `<h3>` subsections (the method)
+  splits into one slide per subsection.
+- **Dimmed sections stop moving.** Their videos pause and stay paused even if a page script calls
+  `play()`, and carousels hold as if hovered; whatever spotlight paused resumes when its section
+  lights again or spotlight is turned off. Anything paused by the reader stays paused.
+- **Self-contained and idle until used.** One deferred file with its own styles; nothing is
+  measured or grouped until the first toggle, and the fades are skipped under
+  `prefers-reduced-motion`.
+
 ## Accessibility
 
 - Landmarks and a heading outline that follows the document, one `<h1>` per page.
@@ -116,7 +129,8 @@ terms along.
 │   │   ├── pdf-modal.js          # focus-trapped PDF overlay, PDF.js on demand
 │   │   ├── script.js             # BibTeX copy button
 │   │   ├── slideshow.js          # cyclic carousel, playback and input handling
-│   │   └── theme-switcher.js     # light/dark, persisted in localStorage
+│   │   ├── theme-switcher.js     # light/dark, persisted in localStorage
+│   │   └── spotlight.js          # presenting mode: dim all but the section under the pointer
 │   ├── webfonts/            # subset icon fonts + Noto Sans
 │   ├── images/              # stills, figures, favicons
 │   ├── videos/              # web-delivery encodes
