@@ -654,6 +654,13 @@ mjx-container:not([display="true"]) {
   aspect-ratio: 16 / 9;
 }
 
+/* Bulma's .hero is a flex column, so the teaser's centred .container was sized to its
+   content: 1200 px wide until the poster decoded, then its full 1344 px (a layout shift of
+   the whole teaser). Taking the full width up front lets max-width alone decide. */
+.hero.teaser > .container {
+  width: 100%;
+}
+
 .results-grid video {
   aspect-ratio: 800 / 533;
 }
