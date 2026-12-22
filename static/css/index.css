@@ -642,3 +642,9 @@ mjx-container:not([display="true"]) {
 .results-grid video {
   aspect-ratio: 800 / 533;
 }
+
+/* Space between the BibTeX block and whatever follows it (a note, related papers). */
+.bibtex-container + p,
+.bibtex-container + ul {
+  margin-top: 1em;
+}
